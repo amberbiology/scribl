@@ -11,6 +11,10 @@
           "name": "Amber Biology LLC"
         },
         {
+          "id": "000xkb537",
+          "name": "RIIS 2.0"
+        },
+        {
           "id": "01643wd06",
           "name": "Institute for Globally Distributed Open Research and Education"
         }
@@ -39,13 +43,13 @@
     },
     {
       "scheme": "url",
-      "identifier": "https://github.com/amberbiology/scribl/tree/v0.8.2",
+      "identifier": "https://github.com/amberbiology/scribl/tree/v0.8.6",
       "relation": "isSupplementTo",
       "resource_type": "software"
     },
     {
       "scheme": "url",
-      "identifier": "https://pypi.org/project/scribl/0.8.2",
+      "identifier": "https://pypi.org/project/scribl/0.8.6",
       "relation": "isSourceOf",
       "resource_type": "software"
     }
@@ -60,5 +64,5 @@
   ],
   "title": "scribl: A system for the semantic capture of relationships in biological literature",
   "upload_type": "software",
-  "version": "v0.8.2"
+  "version": "v0.8.6"
 }

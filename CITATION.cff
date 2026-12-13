@@ -16,8 +16,8 @@ authors:
     given-names: Alexander K.
     orcid: https://orcid.org/0000-0002-0002-9263
     affiliation: >-
-      Amber Biology LLC and Institute for Globally Distributed Open Research and
-      Education (IGDORE)
+      Amber Biology LLC, RIIS 2.0 and Institute for Globally Distributed Open
+      Research and Education (IGDORE)
 title: >-
   scribl: A system for the semantic capture of relationships in biological
   literature
@@ -31,8 +31,8 @@ keywords:
   - bioinformatics
   - computational biology
 license: AGPL-3.0-or-later
-version: v0.8.2
-doi: 10.5281/zenodo.14768812
+version: v0.8.6
+doi: 10.5281/zenodo.25166058
 message: >-
   If you use this software, please cite our article in the Journal of Open
   Source Software.

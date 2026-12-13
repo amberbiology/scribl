@@ -15,13 +15,13 @@ repos:
       - id: requirements-txt-fixer
       - id: trailing-whitespace
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "v0.12.8"
+    rev: "v0.17.6"
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: ["--show-fixes", "--exit-zero"]
       - id: ruff-format
   - repo: https://github.com/hukkin/mdformat
-    rev: 0.7.22  # Use the ref you want to point at
+    rev: 1.0.0  # Use the ref you want to point at
     hooks:
       - id: mdformat
         # Optionally add plugins
@@ -29,7 +29,7 @@ repos:
           - mdformat-gfm
           - mdformat-black
   - repo: https://github.com/codespell-project/codespell
-    rev: "v2.4.1"
+    rev: "v2.4.3"
     hooks:
       - id: codespell
         additional_dependencies:
@@ -40,3 +40,5 @@ exclude: 'tests/test_data/.*|paper/.*'
 
 ci:
   autoupdate_commit_msg: 'chore: update pre-commit hooks'
+  autofix_commit_msg: 'style: pre-commit fixes'
+  autoupdate_schedule: weekly

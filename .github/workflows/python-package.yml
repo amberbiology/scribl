@@ -7,7 +7,9 @@ concurrency:
 on:
   workflow_dispatch:
   push:
-    paths-ignore:
+    branches:
+      - "**"          # all branches
+    paths-ignore: &ignore_paths
       - '**.md'
       - '**.rst'
       - '**.pdf'
@@ -22,19 +24,7 @@ on:
       - '.mdformat.toml'
 
   pull_request:
-    paths-ignore:
-      - '**.md'
-      - '**.rst'
-      - '**.pdf'
-      - '**.png'
-      - 'CITATION.cff'
-      - '.zenodo.json'
-      - 'paper/**'
-      - '.github/**'
-      - '!.github/workflows/python-package.yml'
-      - '.gitattributes'
-      - '.pre-commit-config.yaml'
-      - '.mdformat.toml'
+    paths-ignore: *ignore_paths
 
   release:
     types:
@@ -63,7 +53,7 @@ jobs:
     if: github.event.release.target_commitish == 'pypi_zenodo_sandbox' && github.event_name == 'release' && github.event.action == 'published' && github.event.release.prerelease == false
     steps:
       - name: Checkout the contents of your repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Upsert the version and related ids in the metadata in .zenodo.json
         run: |
           echo "GITHUB_REF_NAME = $GITHUB_REF_NAME | GITHUB_REF = $GITHUB_REF | GITHUB_EVENT_PATH = $GITHUB_EVENT_PATH"
@@ -89,7 +79,7 @@ jobs:
           git config --global user.email "username@users.noreply.github.com"
           git checkout -b $GITHUB_REF_NAME-with-upserting-changes-pre-upload
           git add .zenodo.json CITATION.cff
-          git commit -m "Upserted version into CITATION.cff and into .zenodo.json"
+          git diff --cached --quiet || git commit -m "Upserted version into CITATION.cff and into .zenodo.json"
           git checkout ${{ github.event.release.target_commitish }}
           git merge $GITHUB_REF_NAME-with-upserting-changes-pre-upload
           git push origin ${{ github.event.release.target_commitish }}
@@ -125,14 +115,22 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ["3.13", "3.12", "3.11", "3.10", "3.9"]
-
+        python-version: ["3.15", "3.14", "3.13", "3.12", "3.11", "3.10", "3.9"]
+        exclude:
+        - os: ubuntu-latest
+          python-version: "3.9"
+        include:
+        - os: ubuntu-24.04  # fallback to older ubuntu only for Python 3.9
+          python-version: "3.9"
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0
+        # FIXME: if on a release, use the tag name, not original SHA because it might be changed (somewhat hacky)
+        ref: ${{ (github.event_name == 'release' && github.event.action == 'published') && github.ref_name || '' }}
+
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
         allow-prereleases: true
@@ -168,8 +166,10 @@ jobs:
     runs-on: ubuntu-latest
     if: always() && !cancelled() && !failure()
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
+          # FIXME: if on a release, use the tag name, not original SHA because it might be changed (somewhat hacky)
+          ref: ${{ (github.event_name == 'release' && github.event.action == 'published') && github.ref_name || '' }}
           fetch-depth: 0
       - uses: hynek/build-and-inspect-python-package@v2
 
@@ -184,7 +184,7 @@ jobs:
     #if: false
     if: github.event_name == 'release' && github.event.action == 'published' && always() && !cancelled() && !failure()
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: Packages
           path: dist
@@ -202,7 +202,7 @@ jobs:
       id-token: write
     if: github.event.release.target_commitish == 'pypi_zenodo_sandbox' && github.event_name == 'release' && github.event.action == 'published' && always()  && !cancelled() && !failure()
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: Packages
           path: dist
