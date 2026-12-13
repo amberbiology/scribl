@@ -6,6 +6,35 @@ will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [0.8.6] - 2026-12-13
+
+### Internal
+
+- Update pyzotero requirement from \<=1.17.0 to \<=1.18.0 ([#199](https://github.com/amberbiology/scribl/pull/199))
+- Update pandas requirement from \<=3.1.1 to \<=3.1.2 ([#198](https://github.com/amberbiology/scribl/pull/198))
+- Update pyzotero requirement from \<=1.16.0 to \<=1.17.0 ([#197](https://github.com/amberbiology/scribl/pull/197))
+- Update pandas requirement from \<=3.1.0 to \<=3.1.1 ([#194](https://github.com/amberbiology/scribl/pull/194))
+- Update pandas requirement from \<=3.0.6 to \<=3.1.0 ([#191](https://github.com/amberbiology/scribl/pull/191))
+- Update pyzotero requirement from \<=1.15.2 to \<=1.16.0 ([#189](https://github.com/amberbiology/scribl/pull/189))
+- Update networkx requirement from \<=3.6.1 to \<=3.7 ([#185](https://github.com/amberbiology/scribl/pull/185))
+- Update pyparsing requirement from \<=3.3.2 to \<=3.3.3 ([#184](https://github.com/amberbiology/scribl/pull/184))
+- Update pandas requirement from \<=3.0.5 to \<=3.0.6 ([#182](https://github.com/amberbiology/scribl/pull/182))
+- Update pyzotero requirement from \<=1.15.1 to \<=1.15.2 ([#181](https://github.com/amberbiology/scribl/pull/181))
+- Update matplotlib requirement from \<=3.11.1 to \<=3.11.2 ([#179](https://github.com/amberbiology/scribl/pull/179))
+- Update pyzotero requirement from \<=1.14.0 to \<=1.15.1 ([#177](https://github.com/amberbiology/scribl/pull/177))
+- Update pyzotero requirement from \<=1.13.7 to \<=1.14.0 ([#174](https://github.com/amberbiology/scribl/pull/174))
+- Update pyzotero requirement from \<=1.13.4 to \<=1.13.7 ([#172](https://github.com/amberbiology/scribl/pull/172))
+- Update pyzotero requirement from \<=1.13.3 to \<=1.13.4 ([#170](https://github.com/amberbiology/scribl/pull/170))
+- Update pyzotero requirement from \<=1.13.2 to \<=1.13.3 ([#168](https://github.com/amberbiology/scribl/pull/168))
+- Update pandas requirement from \<=3.0.3 to \<=3.0.5 ([#166](https://github.com/amberbiology/scribl/pull/166))
+- Update matplotlib requirement from \<=3.11.0 to \<=3.11.1 ([#164](https://github.com/amberbiology/scribl/pull/164))
+- Bump actions/setup-python from 6 to 7 in the actions group across 1 directory ([#163](https://github.com/amberbiology/scribl/pull/163))
+- Update pyzotero requirement from \<=1.13.1 to \<=1.13.2 ([#160](https://github.com/amberbiology/scribl/pull/160))
+- Bump actions/checkout from 6 to 7 in the actions group across 1 directory ([#158](https://github.com/amberbiology/scribl/pull/158))
+- Update matplotlib requirement from \<=3.10.9 to \<=3.11.0 ([#156](https://github.com/amberbiology/scribl/pull/156))
+- Update pyzotero requirement from \<=1.13.0 to \<=1.13.1 ([#154](https://github.com/amberbiology/scribl/pull/154))
+- Update pyzotero requirement from \<=1.12.0 to \<=1.13.0 ([#152](https://github.com/amberbiology/scribl/pull/152))
+
 ## [0.8.5] - 2026-05-26
 
 ### Internal
@@ -152,3 +181,4 @@ First production release of `scribl`
 [0.8.3]: https://github.com/amberbiology/scribl/releases/tag/v0.8.3
 [0.8.4]: https://github.com/amberbiology/scribl/releases/tag/v0.8.4
 [0.8.5]: https://github.com/amberbiology/scribl/releases/tag/v0.8.5
+[0.8.6]: https://github.com/amberbiology/scribl/releases/tag/v0.8.6
