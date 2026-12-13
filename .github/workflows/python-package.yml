@@ -95,8 +95,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_SCRIBL_ACCESS_TOKEN }}
-        uses: zenodraft/action@0.14.1
-        # uses: alexlancaster/zenodraft-action@0.10.2
+        # uses: zenodraft/action@0.13.3
+        uses: alexlancaster/zenodraft-action@0.14.1
         with:
           concept: 12728362
           metadata: .zenodo.json
